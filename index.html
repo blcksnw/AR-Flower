@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALTBAUSTUDIOS - AR Experience</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+    
+    <style>
+        body { margin: 0; background-color: #000; color: #fff; font-family: sans-serif; }
+        
+        /* Der Viewer füllt den ganzen Bildschirm */
+        model-viewer {
+            width: 100vw;
+            height: 100vh;
+            --poster-color: transparent;
+        }
+
+        /* Styling für den AR Button */
+        #ar-button {
+            background-color: #fff;
+            color: #000;
+            border-radius: 4px;
+            border: none;
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .header {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">Altbaustudios</div>
+
+    <model-viewer 
+        src="model.glb" 
+        ios-src="model.usdz"
+        ar 
+        ar-modes="webxr scene-viewer quick-look" 
+        camera-controls 
+        shadow-intensity="1" 
+        auto-rotate
+        alt="Ein 3D Pointcloud Modell von Altbaustudios">
+        
+        <button slot="ar-button" id="ar-button">
+            IN AR ANSEHEN
+        </button>
+
+    </model-viewer>
+
+</body>
+</html>
